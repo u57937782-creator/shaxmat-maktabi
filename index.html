@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Qirol Gambit — Shaxmat Maktabi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0f1115;
@@ -32,7 +35,7 @@
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
                 radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
         }
@@ -75,8 +78,15 @@
         }
 
         @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
         }
 
         .nav-links {
@@ -166,7 +176,8 @@
             background: rgba(212, 175, 55, 0.08);
         }
 
-        h1, h2 {
+        h1,
+        h2 {
             font-family: 'Cinzel', serif;
             color: #fff;
         }
@@ -282,8 +293,14 @@
             font-size: 2.5rem;
         }
 
-        .sq.light { background: #262c38; }
-        .sq.dark { background: #14171f; }
+        .sq.light {
+            background: #262c38;
+        }
+
+        .sq.dark {
+            background: #14171f;
+        }
+
         .sq.gold-piece {
             color: var(--gold-light);
             text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
@@ -291,8 +308,15 @@
         }
 
         @keyframes pulsePiece {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
         }
 
         /* Statistika va kartochkalar */
@@ -389,6 +413,39 @@
             font-size: 0.95rem;
         }
 
+        /* Rasmlar uchun zamonaviy stillar */
+        .history-img-box {
+            width: 100%;
+            height: 160px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .champ-img-box {
+            width: 100%;
+            height: 190px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .history-img-box img,
+        .champ-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .timeline-content:hover .history-img-box img,
+        .champion-card:hover .champ-img-box img {
+            transform: scale(1.08);
+        }
+
         /* 2-SAHIFA: TARIX (TIMELINE) */
         .timeline {
             position: relative;
@@ -414,8 +471,13 @@
             width: 50%;
         }
 
-        .timeline-item.left { left: 0; }
-        .timeline-item.right { left: 50%; }
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
 
         .timeline-item::after {
             content: '';
@@ -555,21 +617,50 @@
 
         /* Mobil moslashuvchanlik */
         @media (max-width: 900px) {
-            .hero, .about-split {
+
+            .hero,
+            .about-split {
                 grid-template-columns: 1fr;
                 text-align: center;
             }
-            .hero-text p { margin: 0 auto 2rem; }
-            .hero-buttons { justify-content: center; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .timeline::after { left: 20px; }
-            .timeline-item { width: 100%; padding-left: 50px; padding-right: 15px; }
-            .timeline-item.right { left: 0; }
-            .timeline-item::after, .timeline-item.right::after { left: 12px; }
+
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline::after {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 15px;
+            }
+
+            .timeline-item.right {
+                left: 0;
+            }
+
+            .timeline-item::after,
+            .timeline-item.right::after {
+                left: 12px;
+            }
         }
 
         @media (max-width: 768px) {
-            .mobile-menu-btn { display: block; }
+            .mobile-menu-btn {
+                display: block;
+            }
+
             .nav-links {
                 display: none;
                 position: absolute;
@@ -581,11 +672,19 @@
                 padding: 1rem;
                 border-bottom: 1px solid var(--border-color);
             }
-            .nav-links.open { display: flex; }
-            .nav-btn { text-align: left; width: 100%; }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-btn {
+                text-align: left;
+                width: 100%;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header>
@@ -597,10 +696,13 @@
             <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><button class="nav-btn active" data-page="home" onclick="openPage('home')">Bosh sahifa</button></li>
-                <li><button class="nav-btn" data-page="history" onclick="openPage('history')">Shaxmat tarixi</button></li>
-                <li><button class="nav-btn" data-page="champions" onclick="openPage('champions')">Jahon chempionatlari</button></li>
+                <li><button class="nav-btn" data-page="history" onclick="openPage('history')">Shaxmat tarixi</button>
+                </li>
+                <li><button class="nav-btn" data-page="champions" onclick="openPage('champions')">Jahon
+                        chempionatlari</button></li>
                 <li><button class="nav-btn" data-page="about" onclick="openPage('about')">Biz haqimizda</button></li>
-                <li><button class="nav-btn" data-page="courses" onclick="openPage('courses')">Dasturlar va Ustozlar</button></li>
+                <li><button class="nav-btn" data-page="courses" onclick="openPage('courses')">Dasturlar va
+                        Ustozlar</button></li>
             </ul>
         </nav>
     </header>
@@ -613,7 +715,9 @@
                     <span class="section-badge">Xalqaro Shaxmat Akademiyasi</span>
                     <h1>Aql va Strategiya <span>San'atini</span> O'rganing</h1>
                     <p>
-                        “Qirol Gambit” shaxmat maktabi — boshlang'ich o'quvchilardan tortib kelajakdagi grossmeysterlargacha bo'lgan har bir iste'dod egasi uchun professional ta'lim maskani. 50 dan ortiq tajribali ustozlar sizni g'alabalar sari yetaklaydi.
+                        “Qirol Gambit” shaxmat maktabi — boshlang'ich o'quvchilardan tortib kelajakdagi
+                        grossmeysterlargacha bo'lgan har bir iste'dod egasi uchun professional ta'lim maskani. 50 dan
+                        ortiq tajribali ustozlar sizni g'alabalar sari yetaklaydi.
                     </p>
                     <div class="hero-buttons">
                         <button class="btn-gold" onclick="openPage('courses')">O'qish dasturlari</button>
@@ -675,7 +779,8 @@
                 <div class="card">
                     <div class="card-icon">🧠</div>
                     <h3>Mantiqiy rivojlanish</h3>
-                    <p>Shaxmat bolalar va kattalarda diqqat, xotira, sabr-toqat va tez qaror qabul qilish ko'nikmasini oshiradi.</p>
+                    <p>Shaxmat bolalar va kattalarda diqqat, xotira, sabr-toqat va tez qaror qabul qilish ko'nikmasini
+                        oshiradi.</p>
                 </div>
             </div>
         </section>
@@ -691,37 +796,59 @@
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
+                        <div class="history-img-box">
+                            <img src="https://i.ytimg.com/vi/wyBghJWgzv8/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLDT9aYgbuHlt4O4VOZ6mm-3BcLLVA" alt="Qadimgi Hindiston Chaturanga">
+                        </div>
                         <div class="timeline-year">VI asr (mil. 500–600 yillar)</div>
                         <h3>Qadimgi Hindiston — Chaturanga</h3>
-                        <p>Shaxmatning ilk ajdodi “Chaturanga” o'yini Hindistonda (Gupta imperiyasi davrida) yaratilgan. Unda to'rtta qo'shin turi (piyoda, ot, fil va arava) aks ettirilgan bo'lib, o'yin hozirgi shaxmatga asos solgan.</p>
+                        <p>Shaxmatning ilk ajdodi “Chaturanga” o'yini Hindistonda (Gupta imperiyasi davrida) yaratilgan.
+                            Unda to'rtta qo'shin turi (piyoda, ot, fil va arava) aks ettirilgan bo'lib, o'yin hozirgi
+                            shaxmatga asos solgan.</p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
+                        <div class="history-img-box">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE2MuswoJHaw6VCQfYd4C6PmTJEEiVt6KfyvrWSanRdmqV_UMAQYnDU9I0&s=10" alt="Fors Shatranj o'yini">
+                        </div>
                         <div class="timeline-year">VII asr</div>
                         <h3>Fors davlati — Shatranj</h3>
-                        <p>O'yin Hindistondan Forsga (Eron) o'tib, “Shatranj” nomi bilan mashhur bo'lgan. Mashhur “Shoh mot” iborasi ham forschadagi “Shoh mat” (Shoh chorasiz qoldi) so'zidan kelib chiqqan.</p>
+                        <p>O'yin Hindistondan Forsga (Eron) o'tib, “Shatranj” nomi bilan mashhur bo'lgan. Mashhur “Shoh
+                            mot” iborasi ham forschadagi “Shoh mat” (Shoh chorasiz qoldi) so'zidan kelib chiqqan.</p>
                     </div>
                 </div>
                 <div class="timeline-item left">
                     <div class="timeline-content">
+                        <div class="history-img-box">
+                            <img src="https://docx.uz/documents/9be316f1-1bde-4a7a-a2ea-11b4ed852963/page_9.png?v=1" alt="Yevropada shaxmat">
+                        </div>
                         <div class="timeline-year">IX–X asrlar</div>
                         <h3>Yevropaga kirib kelishi</h3>
-                        <p>Arab savdogarlari va sayohatchilari orqali shaxmat Ispaniya va Italiyaga, keyinchalik esa butun Yevropaga tarqalgan. Bu davrda ilk shaxmat risolalari va masalalari yozila boshlangan.</p>
+                        <p>Arab savdogarlari va sayohatchilari orqali shaxmat Ispaniya va Italiyaga, keyinchalik esa
+                            butun Yevropaga tarqalgan. Bu davrda ilk shaxmat risolalari va masalalari yozila boshlangan.
+                        </p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
+                        <div class="history-img-box">
+                            <img src="https://ilmiyhujjat.uz/_next/image?url=https%3A%2F%2Fd2co7bxjtnp5o.cloudfront.net%2Fmedia%2FImages%2Fslide_3_YV68bgN.webp&w=3840&q=75" alt="Zamonaviy shaxmat qoidalari">
+                        </div>
                         <div class="timeline-year">XV asr</div>
                         <h3>Zamonaviy qoidalar davri</h3>
-                        <p>Ispaniya va Italiyada shaxmat qoidalari yangilandi: Farzin va Filga uzoq masofaga yurish huquqi berildi, rokirovka qoidasi shakllandi. Bu o'yinni ancha tez va dinamik qildi.</p>
+                        <p>Ispaniya va Italiyada shaxmat qoidalari yangilandi: Farzin va Filga uzoq masofaga yurish
+                            huquqi berildi, rokirovka qoidasi shakllandi. Bu o'yinni ancha tez va dinamik qildi.</p>
                     </div>
                 </div>
                 <div class="timeline-item left">
                     <div class="timeline-content">
+                        <div class="history-img-box">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCDsYdRG9tQBwcy9VvFz-B1mcKdMNJXyvHeT3ZrvqHRQ&s" alt="FIDE 1924-yil">
+                        </div>
                         <div class="timeline-year">1924-yil</div>
                         <h3>FIDE tashkil topishi</h3>
-                        <p>Parijda Xalqaro Shaxmat Federatsiyasi (FIDE) tuzildi va shaxmat yagona jahon standartlariga ega rasmiy sport turiga aylandi.</p>
+                        <p>Parijda Xalqaro Shaxmat Federatsiyasi (FIDE) tuzildi va shaxmat yagona jahon standartlariga
+                            ega rasmiy sport turiga aylandi.</p>
                     </div>
                 </div>
             </div>
@@ -738,65 +865,101 @@
             <div class="cards-grid">
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://chesswood.ru/wp-content/uploads/2016/06/William-Steinitz-1.jpg" alt="Vilgelm Steynits">
+                        </div>
                         <span class="champ-years">1886 – 1894</span>
                         <h3>Vilgelm Steynits</h3>
-                        <p>Tarixdagi birinchi rasmiy jahon chempioni. U zamonaviy pozitsion shaxmat asoschisi hisoblanadi.</p>
+                        <p>Tarixdagi birinchi rasmiy jahon chempioni. U zamonaviy pozitsion shaxmat asoschisi
+                            hisoblanadi.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://vedicmathschool.org/wp-content/uploads/2023/05/Books-by-Emanuel-Lasker-1024x576.jpg" alt="Emanuel Lasker">
+                        </div>
                         <span class="champ-years">1894 – 1921</span>
                         <h3>Emanuel Lasker</h3>
-                        <p>27 yil davomida jahon chempionlik unvonini saqlab qolgan rekordchi shaxmatchi va psixologik o'yin ustasi.</p>
+                        <p>27 yil davomida jahon chempionlik unvonini saqlab qolgan rekordchi shaxmatchi va psixologik
+                            o'yin ustasi.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://images.chesscomfiles.com/uploads/v1/blog/472704.2650ba92.668x375o.4ffee5eb873c@2x.jpeg" alt="Xose Raul Kapablanka">
+                        </div>
                         <span class="champ-years">1921 – 1927</span>
                         <h3>Xose Raul Kapablanka</h3>
-                        <p>Kubalik daho, “shaxmat mashinasi” deb atalgan. Oddiy va benuqson texnikasi bilan tarixda qolgan.</p>
+                        <p>Kubalik daho, “shaxmat mashinasi” deb atalgan. Oddiy va benuqson texnikasi bilan tarixda
+                            qolgan.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://images.chesscomfiles.com/proxy/d1lalstwiwz2br.cloudfront.net/images_users/tiny_mce/webmaster/phpAxIzuh/http/3afc85caf5.jpeg" alt="Aleksandr Alyoxin">
+                        </div>
                         <span class="champ-years">1927 – 1946</span>
                         <h3>Aleksandr Alyoxin</h3>
-                        <p>Aql bovar qilmas kombinatsiyalar va hujumkor uslubi bilan jahon shaxmatini boyitgan chempion.</p>
+                        <p>Aql bovar qilmas kombinatsiyalar va hujumkor uslubi bilan jahon shaxmatini boyitgan chempion.
+                        </p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://img.championat.com/news/big/y/b/bobbi-fisher_14170304731697677772.jpg" alt="Bobbi Fisher">
+                        </div>
                         <span class="champ-years">1972 – 1975</span>
                         <h3>Bobbi Fisher</h3>
-                        <p>1972-yilda Reykyavikdagi “Asr uchrashuvi”da g'alaba qozonib, shaxmatni butun dunyoga mashhur qilgan amerikalik grossmeyster.</p>
+                        <p>1972-yilda Reykyavikdagi “Asr uchrashuvi”da g'alaba qozonib, shaxmatni butun dunyoga mashhur
+                            qilgan amerikalik grossmeyster.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://img.championat.com/9e64znTuZxzeLN5lniQyeVfeCI5iB50Zi2ikFtpFORs/p()/news/big/y/p/garri-kasparov-zayavilsya-na-neobychnyj-turnir_1630078251284483112.jpg" alt="Garri Kasparov">
+                        </div>
                         <span class="champ-years">1985 – 2000</span>
                         <h3>Garri Kasparov</h3>
-                        <p>Tarixdagi eng yosh jahon chempioni (22 yoshda) va kompyuter (Deep Blue) bilan tarixiy bahs olib borgan afsona.</p>
+                        <p>Tarixdagi eng yosh jahon chempioni (22 yoshda) va kompyuter (Deep Blue) bilan tarixiy bahs
+                            olib borgan afsona.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://50chess.ru/wp-content/uploads/2023/12/izobrazhenie-24.png" alt="Vishvanatan Anand">
+                        </div>
                         <span class="champ-years">2007 – 2013</span>
                         <h3>Vishvanatan Anand</h3>
-                        <p>Hindistondan chiqqan birinchi jahon chempioni, tezkor fikrlashi bilan tanilgan “Madras yo'lbarsi”.</p>
+                        <p>Hindistondan chiqqan birinchi jahon chempioni, tezkor fikrlashi bilan tanilgan “Madras
+                            yo'lbarsi”.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy8rItdvd6oedR7Py1LCHUF2yGI9MCNgpEPOz89mWeMYr3fT-lITA_Bk7E&s=10" alt="Magnus Karlsen">
+                        </div>
                         <span class="champ-years">2013 – 2023</span>
                         <h3>Magnus Karlsen</h3>
-                        <p>Norvegiyalik shaxmatchi, tarixdagi eng yuqori Elo reyting (2882) sohibi va barcha formatlar ustasi.</p>
+                        <p>Norvegiyalik shaxmatchi, tarixdagi eng yuqori Elo reyting (2882) sohibi va barcha formatlar
+                            ustasi.</p>
                     </div>
                 </div>
                 <div class="card champion-card">
                     <div>
+                        <div class="champ-img-box">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJvUwNjcNv07JxXoPo7_mj2uFpdXxWn-PN9FMPNbJQVsljG1Aseen8s5Qd&s=10" alt="Yangi avlod chempionlari">
+                        </div>
                         <span class="champ-years">2023 – hozirgacha</span>
                         <h3>Yangi avlod davri</h3>
-                        <p>2023-yilda Din Lijen, 2024-yilda esa 18 yoshli Gukesh Dommaraju jahon chempioni bo'lib, shaxmat tarixida yangi sahifa ochdilar.</p>
+                        <p>2023-yilda Din Lijen, 2024-yilda esa 18 yoshli Gukesh Dommaraju jahon chempioni bo'lib,
+                            shaxmat tarixida yangi sahifa ochdilar.</p>
                     </div>
                 </div>
             </div>
@@ -812,9 +975,13 @@
 
             <div class="about-split">
                 <div class="about-box">
-                    <h3 style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">Nega aynan biz?</h3>
+                    <h3
+                        style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">
+                        Nega aynan biz?</h3>
                     <p style="color: var(--text-muted);">
-                        Maktabimiz 2016-yilda tashkil etilgan bo'lib, bugungi kunga kelib minglab o'quvchilarga professional shaxmat sirlarini o'rgatib kelmoqda. Har bir sinf xonamiz zamonaviy elektron taxtalar, shaxmat soatlari va tahlil ekranlari bilan jihozlangan.
+                        Maktabimiz 2016-yilda tashkil etilgan bo'lib, bugungi kunga kelib minglab o'quvchilarga
+                        professional shaxmat sirlarini o'rgatib kelmoqda. Har bir sinf xonamiz zamonaviy elektron
+                        taxtalar, shaxmat soatlari va tahlil ekranlari bilan jihozlangan.
                     </p>
                     <ul class="feature-list">
                         <li><span>✓</span> 5 yoshdan boshlab barcha yosh toifalari uchun guruhlar</li>
@@ -824,19 +991,24 @@
                     </ul>
                 </div>
                 <div class="about-box">
-                    <h3 style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">Bizning qadriyatlarimiz</h3>
+                    <h3
+                        style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">
+                        Bizning qadriyatlarimiz</h3>
                     <div style="display: grid; gap: 1.25rem; margin-top: 1rem;">
                         <div>
                             <h4 style="color: #fff;">Intizom va sabr</h4>
-                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir g'alaba puxta reja va xotirjamlikdan boshlanadi.</p>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir g'alaba puxta reja va
+                                xotirjamlikdan boshlanadi.</p>
                         </div>
                         <div>
                             <h4 style="color: #fff;">Halol raqobat</h4>
-                            <p style="color: var(--text-muted); font-size: 0.92rem;">Raqibga hurmat va sport odobi bizda birinchi o'rinda turadi.</p>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Raqibga hurmat va sport odobi bizda
+                                birinchi o'rinda turadi.</p>
                         </div>
                         <div>
                             <h4 style="color: #fff;">Doimiy tahlil</h4>
-                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir o'ynalgan partiya ustozlar bilan chuqur tahlil qilinadi.</p>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir o'ynalgan partiya ustozlar
+                                bilan chuqur tahlil qilinadi.</p>
                         </div>
                     </div>
                 </div>
@@ -855,29 +1027,35 @@
                 <div class="card">
                     <div class="step-badge">1</div>
                     <h3>Boshlang'ich bosqich</h3>
-                    <p>Donalarning yurishlari, asosiy qoidalar, shoh va mot, rokirovka hamda ilk oddiy kombinatsiyalarni o'rganish.</p>
+                    <p>Donalarning yurishlari, asosiy qoidalar, shoh va mot, rokirovka hamda ilk oddiy kombinatsiyalarni
+                        o'rganish.</p>
                 </div>
                 <div class="card">
                     <div class="step-badge">2</div>
                     <h3>Debyutlar nazariyasi</h3>
-                    <p>O'yin boshlanishining eng samarali yo'llari: Italiya partiyasi, Sitsiliya himoyasi, Qirol gambiti va markazni egallash sirlari.</p>
+                    <p>O'yin boshlanishining eng samarali yo'llari: Italiya partiyasi, Sitsiliya himoyasi, Qirol gambiti
+                        va markazni egallash sirlari.</p>
                 </div>
                 <div class="card">
                     <div class="step-badge">3</div>
                     <h3>Taktika va kombinatsiyalar</h3>
-                    <p>Vilkalar, bog'lamalar, ikki yoqlama zarbalar va qurbonliklar orqali raqib mudofaasini yorib o'tish texnikasi.</p>
+                    <p>Vilkalar, bog'lamalar, ikki yoqlama zarbalar va qurbonliklar orqali raqib mudofaasini yorib
+                        o'tish texnikasi.</p>
                 </div>
                 <div class="card">
                     <div class="step-badge">4</div>
                     <h3>Mittelshpil va Endshpil</h3>
-                    <p>Strategik reja tuzish, pozitsiyani baholash hamda o'yin yakunida ustunlikni g'alabaga aylantirish mahorati.</p>
+                    <p>Strategik reja tuzish, pozitsiyani baholash hamda o'yin yakunida ustunlikni g'alabaga aylantirish
+                        mahorati.</p>
                 </div>
             </div>
 
             <div class="masters-banner">
                 <h3>50 dan ortiq Professional Shaxmat Ustozlari</h3>
                 <p style="color: var(--text-muted); max-width: 720px; margin: 0 auto 1.5rem;">
-                    “Qirol Gambit” shaxmat maktabida <strong>50+ malakali murabbiylar</strong> faoliyat yuritadi. Ular orasida xalqaro grossmeysterlar (GM), xalqaro ustalar (IM), FIDE ustalari (FM) va bolalar psixologiyasini yaxshi biladigan tajribali pedagoglar bor.
+                    “Qirol Gambit” shaxmat maktabida <strong>50+ malakali murabbiylar</strong> faoliyat yuritadi. Ular
+                    orasida xalqaro grossmeysterlar (GM), xalqaro ustalar (IM), FIDE ustalari (FM) va bolalar
+                    psixologiyasini yaxshi biladigan tajribali pedagoglar bor.
                 </p>
                 <div class="stats-grid" style="margin-top: 1.5rem;">
                     <div class="stat-card">
@@ -907,26 +1085,20 @@
 
     <script>
         function openPage(pageId) {
-            // Barcha sahifalarni yashirish
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
 
-            // Tanlangan sahifani ko'rsatish
             const target = document.getElementById(pageId);
             if (target) {
                 target.classList.add('active');
             }
 
-            // Navigatsiya tugmalarini yangilash
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
             });
 
-            // Mobil menyuni yopish
             document.getElementById('navLinks').classList.remove('open');
-
-            // Sahifa tepasiga silliq qaytish
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -935,4 +1107,5 @@
         }
     </script>
 </body>
+
 </html>
