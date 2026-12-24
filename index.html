@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qirol Gambit — Shaxmat Maktabi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #161a22;
+            --bg-card-hover: #1d222c;
+            --gold: #d4af37;
+            --gold-light: #f3d267;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(212, 175, 55, 0.2);
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+        }
+
+        /* Header va Navigatsiya */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 17, 21, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .nav-btn.active {
+            color: #0f1115;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--gold);
+            font-size: 1.5rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Sahifalar konteyneri */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .page.active {
+            display: block;
+            animation: pageFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Umumiy sarlavhalar */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Tugmalar */
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #0f1115;
+            font-weight: 700;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.12);
+            transform: translateY(-3px);
+        }
+
+        /* 1-SAHIFA: HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 2rem 0 4rem;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .chess-board-art {
+            width: 320px;
+            height: 320px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 4px solid var(--gold);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.15);
+            transform: rotate(-6deg);
+            transition: var(--transition);
+        }
+
+        .chess-board-art:hover {
+            transform: rotate(0deg) scale(1.04);
+        }
+
+        .sq {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .sq.light { background: #262c38; }
+        .sq.dark { background: #14171f; }
+        .sq.gold-piece {
+            color: var(--gold-light);
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            animation: pulsePiece 3s infinite ease-in-out;
+        }
+
+        @keyframes pulsePiece {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Statistika va kartochkalar */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            background: var(--bg-card-hover);
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Kartochkalar setkasi */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 2-SAHIFA: TARIX (TIMELINE) */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 1rem 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background: var(--gold);
+            border: 3px solid var(--bg-dark);
+            top: 24px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        .timeline-item.right::after {
+            left: -8px;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 14px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+        }
+
+        .timeline-year {
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* 3-SAHIFA: JAHON CHEMPIONLARI */
+        .champion-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .champ-years {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            width: fit-content;
+        }
+
+        /* 4-SAHIFA: MAKTABIMIZ HAQIDA */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 18px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .feature-list li span {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* 5-SAHIFA: DASTURLAR VA 50+ USTOZLAR */
+        .masters-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(22, 26, 34, 0.95));
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+            padding: 2.5rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .masters-banner h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #0f1115;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: #0b0d11;
+            text-align: center;
+            padding: 1.75rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* Mobil moslashuvchanlik */
+        @media (max-width: 900px) {
+            .hero, .about-split {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .timeline::after { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 15px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after, .timeline-item.right::after { left: 12px; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #12151b;
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.open { display: flex; }
+            .nav-btn { text-align: left; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo" onclick="openPage('home')">
+                <span class="logo-icon">♛</span>
+                <span>QIROL GAMBIT</span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><button class="nav-btn active" data-page="home" onclick="openPage('home')">Bosh sahifa</button></li>
+                <li><button class="nav-btn" data-page="history" onclick="openPage('history')">Shaxmat tarixi</button></li>
+                <li><button class="nav-btn" data-page="champions" onclick="openPage('champions')">Jahon chempionatlari</button></li>
+                <li><button class="nav-btn" data-page="about" onclick="openPage('about')">Biz haqimizda</button></li>
+                <li><button class="nav-btn" data-page="courses" onclick="openPage('courses')">Dasturlar va Ustozlar</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1-SAHIFA: BOSH SAHIFA -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <span class="section-badge">Xalqaro Shaxmat Akademiyasi</span>
+                    <h1>Aql va Strategiya <span>San'atini</span> O'rganing</h1>
+                    <p>
+                        “Qirol Gambit” shaxmat maktabi — boshlang'ich o'quvchilardan tortib kelajakdagi grossmeysterlargacha bo'lgan har bir iste'dod egasi uchun professional ta'lim maskani. 50 dan ortiq tajribali ustozlar sizni g'alabalar sari yetaklaydi.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-gold" onclick="openPage('courses')">O'qish dasturlari</button>
+                        <button class="btn-outline" onclick="openPage('about')">Maktab haqida</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="chess-board-art">
+                        <div class="sq light">♜</div>
+                        <div class="sq dark">♞</div>
+                        <div class="sq light gold-piece">♛</div>
+                        <div class="sq dark">♚</div>
+                        <div class="sq dark">♟</div>
+                        <div class="sq light"></div>
+                        <div class="sq dark"></div>
+                        <div class="sq light">♟</div>
+                        <div class="sq light"></div>
+                        <div class="sq dark gold-piece">♘</div>
+                        <div class="sq light"></div>
+                        <div class="sq dark"></div>
+                        <div class="sq dark gold-piece">♖</div>
+                        <div class="sq light"></div>
+                        <div class="sq dark"></div>
+                        <div class="sq light gold-piece">♔</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Professional shaxmat ustozlari</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1200+</div>
+                    <div class="stat-label">Muvaffaqiyatli bitiruvchilar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Xalqaro grossmeyster va ustalar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45+</div>
+                    <div class="stat-label">Yillik turnir g'alabalari</div>
+                </div>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 3rem;">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Tizimli yondashuv</h3>
+                    <p>Har bir o'quvchi bilim darajasiga qarab maxsus bosqichli dastur asosida tayyorlanadi.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Doimiy turnirlar</h3>
+                    <p>Har hafta maktab ichida va har oy xalqaro miqyosda reytingli musobaqalar tashkil etiladi.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Mantiqiy rivojlanish</h3>
+                    <p>Shaxmat bolalar va kattalarda diqqat, xotira, sabr-toqat va tez qaror qabul qilish ko'nikmasini oshiradi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-SAHIFA: SHAXMAT TARIXI -->
+        <section id="history" class="page">
+            <div class="section-header">
+                <span class="section-badge">Asrlar sadosi</span>
+                <h2>Shaxmat Kim Tomonidan va Qachon Yaratilgan?</h2>
+                <p>Shaxmatning 1500 yildan ortiq boy tarixi — qadimgi Hindistondan zamonaviy raqamli asrgacha.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">VI asr (mil. 500–600 yillar)</div>
+                        <h3>Qadimgi Hindiston — Chaturanga</h3>
+                        <p>Shaxmatning ilk ajdodi “Chaturanga” o'yini Hindistonda (Gupta imperiyasi davrida) yaratilgan. Unda to'rtta qo'shin turi (piyoda, ot, fil va arava) aks ettirilgan bo'lib, o'yin hozirgi shaxmatga asos solgan.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">VII asr</div>
+                        <h3>Fors davlati — Shatranj</h3>
+                        <p>O'yin Hindistondan Forsga (Eron) o'tib, “Shatranj” nomi bilan mashhur bo'lgan. Mashhur “Shoh mot” iborasi ham forschadagi “Shoh mat” (Shoh chorasiz qoldi) so'zidan kelib chiqqan.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">IX–X asrlar</div>
+                        <h3>Yevropaga kirib kelishi</h3>
+                        <p>Arab savdogarlari va sayohatchilari orqali shaxmat Ispaniya va Italiyaga, keyinchalik esa butun Yevropaga tarqalgan. Bu davrda ilk shaxmat risolalari va masalalari yozila boshlangan.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">XV asr</div>
+                        <h3>Zamonaviy qoidalar davri</h3>
+                        <p>Ispaniya va Italiyada shaxmat qoidalari yangilandi: Farzin va Filga uzoq masofaga yurish huquqi berildi, rokirovka qoidasi shakllandi. Bu o'yinni ancha tez va dinamik qildi.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1924-yil</div>
+                        <h3>FIDE tashkil topishi</h3>
+                        <p>Parijda Xalqaro Shaxmat Federatsiyasi (FIDE) tuzildi va shaxmat yagona jahon standartlariga ega rasmiy sport turiga aylandi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-SAHIFA: JAHON CHEMPIONATLARI -->
+        <section id="champions" class="page">
+            <div class="section-header">
+                <span class="section-badge">Shaxmat toji</span>
+                <h2>Butunjahon Shaxmat Chempionatlari Tarixi</h2>
+                <p>1886-yildan boshlab dunyoning eng kuchli aql sohiblari jahon toji uchun bellashib kelishmoqda.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1886 – 1894</span>
+                        <h3>Vilgelm Steynits</h3>
+                        <p>Tarixdagi birinchi rasmiy jahon chempioni. U zamonaviy pozitsion shaxmat asoschisi hisoblanadi.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1894 – 1921</span>
+                        <h3>Emanuel Lasker</h3>
+                        <p>27 yil davomida jahon chempionlik unvonini saqlab qolgan rekordchi shaxmatchi va psixologik o'yin ustasi.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1921 – 1927</span>
+                        <h3>Xose Raul Kapablanka</h3>
+                        <p>Kubalik daho, “shaxmat mashinasi” deb atalgan. Oddiy va benuqson texnikasi bilan tarixda qolgan.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1927 – 1946</span>
+                        <h3>Aleksandr Alyoxin</h3>
+                        <p>Aql bovar qilmas kombinatsiyalar va hujumkor uslubi bilan jahon shaxmatini boyitgan chempion.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1972 – 1975</span>
+                        <h3>Bobbi Fisher</h3>
+                        <p>1972-yilda Reykyavikdagi “Asr uchrashuvi”da g'alaba qozonib, shaxmatni butun dunyoga mashhur qilgan amerikalik grossmeyster.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">1985 – 2000</span>
+                        <h3>Garri Kasparov</h3>
+                        <p>Tarixdagi eng yosh jahon chempioni (22 yoshda) va kompyuter (Deep Blue) bilan tarixiy bahs olib borgan afsona.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">2007 – 2013</span>
+                        <h3>Vishvanatan Anand</h3>
+                        <p>Hindistondan chiqqan birinchi jahon chempioni, tezkor fikrlashi bilan tanilgan “Madras yo'lbarsi”.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">2013 – 2023</span>
+                        <h3>Magnus Karlsen</h3>
+                        <p>Norvegiyalik shaxmatchi, tarixdagi eng yuqori Elo reyting (2882) sohibi va barcha formatlar ustasi.</p>
+                    </div>
+                </div>
+                <div class="card champion-card">
+                    <div>
+                        <span class="champ-years">2023 – hozirgacha</span>
+                        <h3>Yangi avlod davri</h3>
+                        <p>2023-yilda Din Lijen, 2024-yilda esa 18 yoshli Gukesh Dommaraju jahon chempioni bo'lib, shaxmat tarixida yangi sahifa ochdilar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-SAHIFA: BIZ HAQIMIZDA -->
+        <section id="about" class="page">
+            <div class="section-header">
+                <span class="section-badge">Bizning missiyamiz</span>
+                <h2>“Qirol Gambit” Shaxmat Maktabi Haqida</h2>
+                <p>Biz shunchaki yurishlarni emas, balki g'oliblar kabi fikrlashni o'rgatamiz.</p>
+            </div>
+
+            <div class="about-split">
+                <div class="about-box">
+                    <h3 style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">Nega aynan biz?</h3>
+                    <p style="color: var(--text-muted);">
+                        Maktabimiz 2016-yilda tashkil etilgan bo'lib, bugungi kunga kelib minglab o'quvchilarga professional shaxmat sirlarini o'rgatib kelmoqda. Har bir sinf xonamiz zamonaviy elektron taxtalar, shaxmat soatlari va tahlil ekranlari bilan jihozlangan.
+                    </p>
+                    <ul class="feature-list">
+                        <li><span>✓</span> 5 yoshdan boshlab barcha yosh toifalari uchun guruhlar</li>
+                        <li><span>✓</span> Kichik guruhlar (8–10 o'quvchi) va individual darslar</li>
+                        <li><span>✓</span> Har bir o'quvchi uchun shaxsiy rivojlanish rejasi</li>
+                        <li><span>✓</span> Onlayn va oflayn o'qish imkoniyati</li>
+                    </ul>
+                </div>
+                <div class="about-box">
+                    <h3 style="font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.6rem; margin-bottom: 1rem;">Bizning qadriyatlarimiz</h3>
+                    <div style="display: grid; gap: 1.25rem; margin-top: 1rem;">
+                        <div>
+                            <h4 style="color: #fff;">Intizom va sabr</h4>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir g'alaba puxta reja va xotirjamlikdan boshlanadi.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #fff;">Halol raqobat</h4>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Raqibga hurmat va sport odobi bizda birinchi o'rinda turadi.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #fff;">Doimiy tahlil</h4>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Har bir o'ynalgan partiya ustozlar bilan chuqur tahlil qilinadi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-SAHIFA: DASTURLAR VA 50+ USTOZLAR -->
+        <section id="courses" class="page">
+            <div class="section-header">
+                <span class="section-badge">Ta'lim dasturi</span>
+                <h2>Nimalar va Qanday O'rgatiladi?</h2>
+                <p>Boshlang'ich bilimlardan xalqaro grossmeyster darajasigacha bo'lgan mukammal metodika.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="step-badge">1</div>
+                    <h3>Boshlang'ich bosqich</h3>
+                    <p>Donalarning yurishlari, asosiy qoidalar, shoh va mot, rokirovka hamda ilk oddiy kombinatsiyalarni o'rganish.</p>
+                </div>
+                <div class="card">
+                    <div class="step-badge">2</div>
+                    <h3>Debyutlar nazariyasi</h3>
+                    <p>O'yin boshlanishining eng samarali yo'llari: Italiya partiyasi, Sitsiliya himoyasi, Qirol gambiti va markazni egallash sirlari.</p>
+                </div>
+                <div class="card">
+                    <div class="step-badge">3</div>
+                    <h3>Taktika va kombinatsiyalar</h3>
+                    <p>Vilkalar, bog'lamalar, ikki yoqlama zarbalar va qurbonliklar orqali raqib mudofaasini yorib o'tish texnikasi.</p>
+                </div>
+                <div class="card">
+                    <div class="step-badge">4</div>
+                    <h3>Mittelshpil va Endshpil</h3>
+                    <p>Strategik reja tuzish, pozitsiyani baholash hamda o'yin yakunida ustunlikni g'alabaga aylantirish mahorati.</p>
+                </div>
+            </div>
+
+            <div class="masters-banner">
+                <h3>50 dan ortiq Professional Shaxmat Ustozlari</h3>
+                <p style="color: var(--text-muted); max-width: 720px; margin: 0 auto 1.5rem;">
+                    “Qirol Gambit” shaxmat maktabida <strong>50+ malakali murabbiylar</strong> faoliyat yuritadi. Ular orasida xalqaro grossmeysterlar (GM), xalqaro ustalar (IM), FIDE ustalari (FM) va bolalar psixologiyasini yaxshi biladigan tajribali pedagoglar bor.
+                </p>
+                <div class="stats-grid" style="margin-top: 1.5rem;">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Xalqaro Grossmeyster (GM)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">18</div>
+                        <div class="stat-label">Xalqaro Usta (IM)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">FIDE va Milliy Ustozlar</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Individual yondashuv</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 <span>“Qirol Gambit” Shaxmat Maktabi</span>. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        function openPage(pageId) {
+            // Barcha sahifalarni yashirish
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Tanlangan sahifani ko'rsatish
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Navigatsiya tugmalarini yangilash
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+            });
+
+            // Mobil menyuni yopish
+            document.getElementById('navLinks').classList.remove('open');
+
+            // Sahifa tepasiga silliq qaytish
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
